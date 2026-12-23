@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "80e0768d71a54de06f91d07dd16b741a7eac3c88a1df419e856ae16b0072a7d8",
-      "source": {
-        "revision": "e2abfdc86f7d3c53832271e3f26f6473263d1f1d",
-        "path": "README.md",
-        "sha256": "7e5370cbb5705c3425a2f56aa35fb91d989cca30be0365333c645f0c5b07a0a2",
-        "authors": [
-          "Antti Karttunen"
-        ],
-        "locator": "OEIS A401378, revision eleven, lines two to six and eighteen. Terms, definition, ten thousand row table and offset.",
-        "prior_credit": "Antti Karttunen computed the table by squaring the entries in the extended table of Leroy Quet’s A066312. The latter credits Harry J. Smith for the first thousand terms and Karttunen for the table through ten thousand."
-      },
       "reading": {
         "en": {
           "statement": "Let $B$ consist of the positive integers with at least two distinct prime factors such that every prime strictly between any two of those factors also divides the integer. Let $S$ consist of the perfect squares in $B$.\n\nThe first $10000$ members of $S$ in increasing order agree with the entire table linked from A401378. Its first $47$ entries are\n\n$(36,144,225,324,576,900,1225,1296)$\n\n$(2025,2304,2916,3600,5184,5625,5929,8100)$\n\n$(9216,11025,11664,14400,18225,20449,20736,22500)$\n\n$(26244,30625,32400,36864,44100,46656,48841,50625)$\n\n$(57600,60025,72900,82944,90000,99225,104329,104976)$\n\n$(129600,140625,147456,148225,164025,176400,186624)$\n\nThe declaration stores successive differences of the positive square roots, starting from zero. Read the rows in order. Each group of four characters gives one base thirty two difference, most significant digit first. The capital letters A through Z mean zero through twenty five and lowercase a through f mean twenty six through thirty one. Sum the differences through the desired position and square the result.",
@@ -35,7 +23,43 @@
           "title": "不同素因子恰为一段连续素数的前一万个非素数幂平方数",
           "value": "完整的有序数表同时要求每个值都符合条件，且直到末项都没有遗漏。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Rows contain one hundred gaps each. Index zero stores the gap six. Cumulative sums recover roots, so index zero gives thirty six. Strict ordering places every earlier term below the last one. The biconditional checks membership and exhaustiveness.",
+        "correspondence": {
+          "conclusion": "The decoded values increase strictly and exhaust the eligible squares through the last value.",
+          "correspondence": "The finite set of prime factors discards multiplicities. The three nested quantifiers require every intervening prime. The square predicate asks for a natural square root. Positivity excludes zero and the cardinality bound excludes one and prime powers. Rows contain one hundred gaps each. Index zero stores the gap six. Cumulative sums recover roots, so index zero gives thirty six. Strict ordering places every earlier term below the last one. The biconditional checks membership and exhaustiveness.",
+          "definitions": "Use positive integers. There must be at least two distinct prime divisors, with no prime missing between the least and the greatest. Multiplicities are unrestricted except that a square has even exponents.",
+          "hypotheses": "The ten thousand rows in the linked table, starting at one.",
+          "reviewer": "site-review-fY1axr69x5EJXXfgrRQLXIfvnSG1DTcVdhCZuuXkTIo",
+          "scope": "Rows contain one hundred gaps each. Index zero stores the gap six. Cumulative sums recover roots, so index zero gives thirty six. Strict ordering places every earlier term below the last one. The biconditional checks membership and exhaustiveness.",
+          "source_statement": "Let $B$ consist of the positive integers with at least two distinct prime factors such that every prime strictly between any two of those factors also divides the integer. Let $S$ consist of the perfect squares in $B$.\n\nThe first $10000$ members of $S$ in increasing order agree with the entire table linked from A401378. Its first $47$ entries are\n\n$(36,144,225,324,576,900,1225,1296)$\n\n$(2025,2304,2916,3600,5184,5625,5929,8100)$\n\n$(9216,11025,11664,14400,18225,20449,20736,22500)$\n\n$(26244,30625,32400,36864,44100,46656,48841,50625)$\n\n$(57600,60025,72900,82944,90000,99225,104329,104976)$\n\n$(129600,140625,147456,148225,164025,176400,186624)$\n\nThe declaration stores successive differences of the positive square roots, starting from zero. Read the rows in order. Each group of four characters gives one base thirty two difference, most significant digit first. The capital letters A through Z mean zero through twenty five and lowercase a through f mean twenty six through thirty one. Sum the differences through the desired position and square the result."
+        },
+        "dependencies": "Natural numbers, finite sets of prime divisors, order, finite sums, coprimality, finite ranks and table indexing.",
+        "domains": "Use positive integers. There must be at least two distinct prime divisors, with no prime missing between the least and the greatest. Multiplicities are unrestricted except that a square has even exponents.",
+        "evidence": {
+          "audit_sha256": "9e32ed8d2517f6ddcc7d0364590bedf99b68d4bc093bcbf91546f2d8b6fa7bf0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "17d46ec5b35222940f397d291ef3d136d28dff67ba9589307d9eecfe1ae07646"
+        },
+        "nonvacuity": "Thirty six and one hundred and forty four have prime factors two and three. Nine hundred has prime factors two, three and five. Four hundred omits three between two and five and is excluded.",
+        "preparer": "site-publication-e2abfdc86f7d3c53832271e3f26f6473263d1f1d",
+        "reviewer": "site-review-fY1axr69x5EJXXfgrRQLXIfvnSG1DTcVdhCZuuXkTIo",
+        "source_sha256": "7e5370cbb5705c3425a2f56aa35fb91d989cca30be0365333c645f0c5b07a0a2",
+        "target_digest": "80e0768d71a54de06f91d07dd16b741a7eac3c88a1df419e856ae16b0072a7d8"
+      },
+      "source": {
+        "authors": [
+          "Antti Karttunen"
+        ],
+        "locator": "OEIS A401378, revision eleven, lines two to six and eighteen. Terms, definition, ten thousand row table and offset.",
+        "path": "README.md",
+        "prior_credit": "Antti Karttunen computed the table by squaring the entries in the extended table of Leroy Quet’s A066312. The latter credits Harry J. Smith for the first thousand terms and Karttunen for the table through ten thousand.",
+        "revision": "e2abfdc86f7d3c53832271e3f26f6473263d1f1d",
+        "sha256": "7e5370cbb5705c3425a2f56aa35fb91d989cca30be0365333c645f0c5b07a0a2"
+      },
+      "state": "ready",
+      "target_digest": "80e0768d71a54de06f91d07dd16b741a7eac3c88a1df419e856ae16b0072a7d8"
     }
   }
 }
