@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-105914-66BA-KarttunenConsecutivePrimeSquareTable",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "80e0768d71a54de06f91d07dd16b741a7eac3c88a1df419e856ae16b0072a7d8",
+      "source": {
+        "revision": "e2abfdc86f7d3c53832271e3f26f6473263d1f1d",
+        "path": "README.md",
+        "sha256": "7e5370cbb5705c3425a2f56aa35fb91d989cca30be0365333c645f0c5b07a0a2",
+        "authors": [
+          "Antti Karttunen"
+        ],
+        "locator": "OEIS A401378, revision eleven, lines two to six and eighteen. Terms, definition, ten thousand row table and offset.",
+        "prior_credit": "Antti Karttunen computed the table by squaring the entries in the extended table of Leroy Quet’s A066312. The latter credits Harry J. Smith for the first thousand terms and Karttunen for the table through ten thousand."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $B$ consist of the positive integers with at least two distinct prime factors such that every prime strictly between any two of those factors also divides the integer. Let $S$ consist of the perfect squares in $B$.\n\nThe first $10000$ members of $S$ in increasing order agree with the entire table linked from A401378. Its first $47$ entries are\n\n$(36,144,225,324,576,900,1225,1296)$\n\n$(2025,2304,2916,3600,5184,5625,5929,8100)$\n\n$(9216,11025,11664,14400,18225,20449,20736,22500)$\n\n$(26244,30625,32400,36864,44100,46656,48841,50625)$\n\n$(57600,60025,72900,82944,90000,99225,104329,104976)$\n\n$(129600,140625,147456,148225,164025,176400,186624)$\n\nThe declaration stores successive differences of the positive square roots, starting from zero. Read the rows in order. Each group of four characters gives one base thirty two difference, most significant digit first. The capital letters A through Z mean zero through twenty five and lowercase a through f mean twenty six through thirty one. Sum the differences through the desired position and square the result.",
+          "title": "The first ten thousand squares with at least two consecutive prime factors and no gaps",
+          "value": "An exact ordered list checks both eligibility and completeness up to its last value."
+        },
+        "zh": {
+          "statement": "设 $B$ 为满足下述条件的正整数所成的集合。每个数至少有两个不同的素因子，且介于任意两个素因子之间的每个素数也都整除它。记 $S$ 为 $B$ 中所有完全平方数所成的集合。\n\n将 $S$ 从小到大排列，前 $10000$ 项与 A401378 所附数表逐项相同。其前 $47$ 项依次为\n\n$(36,144,225,324,576,900,1225,1296)$\n\n$(2025,2304,2916,3600,5184,5625,5929,8100)$\n\n$(9216,11025,11664,14400,18225,20449,20736,22500)$\n\n$(26244,30625,32400,36864,44100,46656,48841,50625)$\n\n$(57600,60025,72900,82944,90000,99225,104329,104976)$\n\n$(129600,140625,147456,148225,164025,176400,186624)$\n\n声明按行存储相邻正平方根之差，起点取零。依次读取每行，每四个字符表示一个三十二进制的差，高位在前。大写 A 到 Z 依次表示零到二十五，小写 a 到 f 表示二十六到三十一。将各差累加至所需位置后平方即得原项。",
+          "title": "不同素因子恰为一段连续素数的前一万个非素数幂平方数",
+          "value": "完整的有序数表同时要求每个值都符合条件，且直到末项都没有遗漏。"
+        }
+      }
+    }
+  }
 }
